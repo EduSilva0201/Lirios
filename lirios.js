@@ -11,7 +11,7 @@ const reiniciar = document.querySelector("button");
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)");
 const estrelas = Array.from({ length: 72 }, () => [Math.random(), Math.random(), Math.random()]);
 const duracaoAbertura = 6.5;
-const duracaoBuque = 15;
+const duracaoBuque = 9;
 let inicio = 0;
 let pontos, profundidades, imagem;
 let largura, altura, passo;
@@ -118,7 +118,7 @@ function quadro(agora) {
   }
   if (tempoBuque >= 0) {
     const progresso = suave((tempoBuque - duracaoBuque + 1.35) / 1.35);
-    const fase = reduzido.matches ? 15 : tempoBuque;
+    const fase = reduzido.matches ? duracaoBuque : tempoBuque;
     desenharBuque(fase, altura * (1 - 0.44 * progresso));
   }
 }
@@ -142,4 +142,3 @@ async function carregar() {
 }
 
 carregar();
-
