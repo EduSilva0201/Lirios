@@ -133,7 +133,11 @@ async function carregar() {
     estado.hidden = true;
     reiniciar.hidden = false;
     inicio = performance.now();
-    reiniciar.addEventListener("click", () => { inicio = performance.now(); });
+    reiniciar.addEventListener("click", () => {
+      inicio = performance.now();
+      trilha.currentTime = 0;
+      tocarTrilha();
+    });
     requestAnimationFrame(quadro);
   } catch (erro) {
     estado.textContent = "Não foi possível carregar a animação. Recarregue a página para tentar novamente.";
