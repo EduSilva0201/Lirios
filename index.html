@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050711">
+  <title>Lírios</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #050711; color: #c6dcff; }
+    main { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+    canvas { position: absolute; width: 100%; height: 100%; }
+    .mensagem { position: absolute; left: 50%; width: min(87%, 42rem);
+      margin: 0; transform: translate(-50%, -50%); text-align: center;
+      font-family: Georgia, serif; font-weight: 700; line-height: 1.3;
+      color: transparent; background: repeating-linear-gradient(
+        #c6dcff 0 4px, transparent 4px 5px); background-clip: text;
+      -webkit-background-clip: text; white-space: pre-line; }
+    .inicio { top: 47%; font-size: clamp(1.25rem, 5vw, 2.2rem); }
+    .final { top: 77%; font-size: clamp(.82rem, min(4vw, 3.35svh), 1.43rem); }
+    .estado { position: absolute; inset: 47% 1rem auto; margin: 0; text-align: center; }
+    button { position: absolute; right: max(.8rem, env(safe-area-inset-right));
+      bottom: max(.65rem, env(safe-area-inset-bottom));
+      min-width: 44px; min-height: 44px; border: 1px solid #364867;
+      border-radius: 50%; background: #0c1527; color: #c6dcff; font-size: 1.35rem; }
+    button:focus-visible { outline: 2px solid #c6dcff; outline-offset: 3px; }
+  </style>
+  <script defer src="./lirios.js"></script>
+</head>
+<body>
+  <main>
+    <canvas aria-hidden="true"></canvas>
+    <p class="estado" role="status">Carregando…</p>
+    <p class="mensagem inicio" hidden>Nunca se esqueça da pessoa especial e amada que você é</p>
+    <p class="mensagem final" hidden>Que nunca lhe faltem motivos para florescer, nem olhos capazes de enxergar a beleza que existe em você. Afinal, algumas pessoas são como flores raras: não precisam de uma primavera para tornar o mundo mais bonito
+
+-Dudu</p>
+    <button type="button" aria-label="Reiniciar animação" title="Reiniciar animação" hidden>↻</button>
+    <noscript>Ative o JavaScript para abrir a animação.</noscript>
+  </main>
+</body>
+</html>
+
