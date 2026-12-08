@@ -141,7 +141,7 @@ async function carregar() {
   }
 }
 
-const trilha = new Audio("./trilha.wav");
+const trilha = new Audio("./trilha-piano.mp3");
 const interacoes = ["touchend", "click", "keydown"];
 
 function tocarTrilha() {
