@@ -17,6 +17,22 @@
         #c6dcff 0 4px, transparent 4px 5px); background-clip: text;
       -webkit-background-clip: text; white-space: pre-line; }
     .inicio { top: 47%; font-size: clamp(1.25rem, 5vw, 2.2rem); }
+    .sinal-flor { display: block; position: relative; width: 32px; height: 32px;
+      margin: .9rem auto 0; }
+    .sinal-flor::after { content: ""; position: absolute; top: 14px; left: 14px;
+      width: 4px; height: 4px; border-radius: 50%; background: #e5cfff; }
+    .sinal-flor i { position: absolute; top: 3px; left: 13px; width: 6px;
+      height: 13px; border-radius: 65% 65% 50% 50%; background: #a9c7ff;
+      box-shadow: 0 0 6px #819fee; transform-origin: 50% 100%;
+      transform: rotate(calc(var(--petala) * 72deg));
+      animation: acender-petala 2.6s ease-in-out calc(var(--petala) * .16s) infinite both; }
+    @keyframes acender-petala {
+      0%, 100% { opacity: .18; }
+      26%, 65% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sinal-flor i { animation: none; }
+    }
     .final { top: 77%; font-size: clamp(.82rem, min(4vw, 3.35svh), 1.43rem); }
     .estado { position: absolute; inset: 47% 1rem auto; margin: 0; text-align: center; }
     button { position: absolute; right: max(.8rem, env(safe-area-inset-right));
@@ -31,7 +47,7 @@
   <main>
     <canvas aria-hidden="true"></canvas>
     <p class="estado" role="status">Carregando…</p>
-    <p class="mensagem inicio" hidden>Nunca se esqueça da pessoa especial e amada que você é...</p>
+    <p class="mensagem inicio" hidden>Nunca se esqueça da pessoa especial e amada que você é...<span class="sinal-flor" aria-hidden="true"><i style="--petala: 0"></i><i style="--petala: 1"></i><i style="--petala: 2"></i><i style="--petala: 3"></i><i style="--petala: 4"></i></span></p>
     <p class="mensagem final" hidden>Que nunca lhe faltem motivos para florescer, nem olhos capazes de enxergar a beleza que existe em você. Afinal, algumas pessoas são como flores raras: não precisam de uma primavera para tornar o mundo mais bonito
 
 -Dudu</p>
@@ -40,4 +56,3 @@
   </main>
 </body>
 </html>
-
