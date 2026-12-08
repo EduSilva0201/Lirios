@@ -141,4 +141,23 @@ async function carregar() {
   }
 }
 
+const trilha = new Audio("./trilha.wav");
+const interacoes = ["touchend", "click", "keydown"];
+
+function tocarTrilha() {
+  trilha.play().then(() => {
+    for (const evento of interacoes) {
+      document.removeEventListener(evento, tocarTrilha);
+    }
+  }).catch((erro) => {
+    if (erro.name !== "NotAllowedError") {
+      console.error(erro);
+    }
+  });
+}
+
+for (const evento of interacoes) {
+  document.addEventListener(evento, tocarTrilha);
+}
+tocarTrilha();
 carregar();
